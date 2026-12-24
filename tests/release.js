@@ -44,6 +44,9 @@ try {
     ),
     "Page overflows mobile viewport",
   );
+  await page.goto("http://127.0.0.1:4193/partner.html");
+  await page.click("#connect");
+  await page.getByText("14 → 24 crates · 3 read-only tools").waitFor();
   assert.deepEqual(problems, []);
 } finally {
   await browser.close();

@@ -25,6 +25,10 @@ The drill invokes the actual runtime action registry directly. It uses determini
 
 A peer can discover the network at `https://aniketgrimdall-cell.github.io/recrate/recrate` using the [manifest](https://aniketgrimdall-cell.github.io/recrate/agent-manifest.json). The [action bridge](web/bridge/bridge-actions.js) exposes only three read tools over the public example. A peer never gets a visitor’s active roster or permission to change it. This site makes no outbound peer calls.
 
+## Call Recrate from another origin
+
+With `npm start` running, open [the partner page on localhost](http://127.0.0.1:4192/partner.html). Allow one lookup to the public Recrate site. The [caller](web/partner.js) retrieves the manifest, checks the network name and bridge path, discovers the read-only tools and compares a cancellation. Inspect the receipt below the result. The [hosted example](https://aniketgrimdall-cell.github.io/recrate/partner.html) runs on the same origin. CI checks two different origins using separate local ports.
+
 ## Reuse the solver
 
 Import `solve`, `compare`, `inspect` or `verifyReceipt` from [planner.js](web/planner.js). The module has no dependencies or DOM access. Start with [example.json](web/example.json). Each group lists accepted zero-based lot indices. The editor displays these starting at 1. All times count minutes from local midnight on the same day. Drive time is a one-way estimate in minutes. The map is schematic.

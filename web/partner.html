@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Community desk | Recrate bridge demo</title>
+    <link rel="stylesheet" href="./board.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <section id="kit">
+        <small>PARTNER EXAMPLE / READ ONLY</small>
+        <h1>Can the art supplies still arrive?</h1>
+        <p>
+          This independent caller uses the public Recrate example. It reads the
+          manifest and asks the action bridge to simulate Maya dropping out. No
+          model, contact details or private board data are needed.
+        </p>
+        <h3>Connection</h3>
+        <p id="where"></p>
+        <p>
+          Run this example locally to test across origins. Each click permits
+          one lookup with the requests needed for discovery and execution.
+        </p>
+        <div class="buttons">
+          <button class="solid" id="connect">Allow lookup and run</button
+          ><a href="./">Open dispatch board</a>
+        </div>
+        <h2 id="out" role="status"></h2>
+        <pre
+          id="evidence"
+          style="white-space: pre-wrap; overflow-wrap: anywhere"
+        ></pre>
+      </section>
+    </main>
+    <script type="module" src="./partner.js"></script>
+  </body>
+</html>

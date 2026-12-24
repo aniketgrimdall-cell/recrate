@@ -25,4 +25,6 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end("Not found");
   }
-}).listen(4192, "127.0.0.1", () => console.log("http://127.0.0.1:4192/"));
+}).listen(Number(process.env.RECRATE_PORT || 4192), "127.0.0.1", function () {
+  console.log("http://127.0.0.1:" + this.address().port + "/");
+});

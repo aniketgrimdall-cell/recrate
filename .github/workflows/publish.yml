@@ -21,6 +21,7 @@ jobs:
       - run: npm test
       - run: |
           node server.js &
+          RECRATE_PORT=4193 node server.js &
           node tests/release.js
       - uses: actions/upload-artifact@v7
         with:
