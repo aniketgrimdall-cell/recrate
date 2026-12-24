@@ -1,0 +1,82 @@
+{
+  "event": "Riverside Makers Fair",
+  "source": "Exhibit Hall",
+  "lots": [
+    {
+      "name": "Art supplies",
+      "count": 10,
+      "ready": 1020,
+      "close": 1060
+    },
+    {
+      "name": "Notebooks",
+      "count": 8,
+      "ready": 1035,
+      "close": 1080
+    },
+    {
+      "name": "Fabric rolls",
+      "count": 6,
+      "ready": 1020,
+      "close": 1050
+    }
+  ],
+  "groups": [
+    {
+      "name": "Studio North",
+      "accepts": [
+        0
+      ],
+      "limit": 10,
+      "travel": 15,
+      "open": 1020,
+      "close": 1075
+    },
+    {
+      "name": "Page Library",
+      "accepts": [
+        1
+      ],
+      "limit": 8,
+      "travel": 20,
+      "open": 1045,
+      "close": 1105
+    },
+    {
+      "name": "Thread Lab",
+      "accepts": [
+        2
+      ],
+      "limit": 6,
+      "travel": 10,
+      "open": 1020,
+      "close": 1050
+    }
+  ],
+  "drivers": [
+    {
+      "name": "Maya",
+      "capacity": 10,
+      "start": 1020,
+      "end": 1050
+    },
+    {
+      "name": "Dev",
+      "capacity": 10,
+      "start": 1050,
+      "end": 1100
+    },
+    {
+      "name": "Ira",
+      "capacity": 6,
+      "start": 1020,
+      "end": 1050
+    },
+    {
+      "name": "Sam",
+      "capacity": 8,
+      "start": 1065,
+      "end": 1110
+    }
+  ]
+}

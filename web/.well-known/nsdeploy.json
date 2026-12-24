@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "recrate",
+      "front_man": "coordinator",
+      "aliases": [
+        "recrate",
+        "coordinator"
+      ],
+      "url": "recrate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

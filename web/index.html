@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Recrate — surplus dispatch</title>
+    <meta
+      name="description"
+      content="Find a second route for event supplies when a volunteer cancels."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./board.css" />
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a href="./" class="logo"
+          ><img src="mark.svg" width="37" height="37" alt="" />Recrate</a
+        ><span class="grow"></span><a href="#dispatch">Dispatch</a
+        ><a href="#network">Agent desk</a><a href="#kit">Toolkit</a
+        ><button id="edit">Edit event</button>
+      </nav>
+    </header>
+    <main id="dispatch" class="wrap">
+      <section class="title">
+        <div>
+          <small id="mode">EXAMPLE EVENT</small>
+          <h1 id="event">Planning pickups…</h1>
+          <p id="subtitle">One pickup point &nbsp; / &nbsp; All times local</p>
+        </div>
+        <div class="buttons">
+          <button id="reset">↻ &nbsp; Reset demo</button
+          ><button id="approve" class="solid" disabled>Review plan →</button>
+        </div>
+      </section>
+      <div id="headline" aria-live="polite"></div>
+      <div class="workspace">
+        <section class="card">
+          <div class="row pad">
+            <h2>Pickup routes</h2>
+            <small class="grow"></small
+            ><button id="drill" disabled>Run cancellation drill ↗</button>
+          </div>
+          <div id="map"></div>
+          <div class="row pad">
+            <h2>Volunteers</h2>
+            <span class="grow"></span><span id="available"></span>
+          </div>
+          <div id="roster"></div>
+        </section>
+        <section class="card panel">
+          <div class="row">
+            <h2>Handoffs</h2>
+            <span class="grow"></span><small id="rev"></small>
+          </div>
+          <div id="trips"></div>
+          <div id="hint"></div>
+        </section>
+      </div>
+      <section id="network">
+        <small>OPEN AGENTIC WEB</small>
+        <h2>Agent desk</h2>
+        <p id="status">Connecting to the local network…</p>
+        <p class="sub">
+          Try “What if Maya cancels?” or “Why can’t Sam take the art supplies?”
+          Chat sends your messages and requested board facts to your chosen
+          provider. Use aliases. Keep contact details off the board.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="settings"></div>
+          <div class="chat">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+        </div>
+      </section>
+      <section id="kit">
+        <small>FOR ORGANIZERS & DEVELOPERS</small>
+        <h2>Reuse the planner</h2>
+        <p>
+          Bring a board from another event or verify an approved plan. Files
+          stay in this tab. The read-only agent bridge always uses the public
+          example.
+        </p>
+        <div class="buttons">
+          <button id="import">Import board</button
+          ><button id="export">Save board</button
+          ><button id="verify">Verify receipt</button
+          ><a href="example.json">Example JSON ↗</a
+          ><a href="agent-manifest.json">Manifest ↗</a
+          ><a href="recrate.network.json">Graph ↗</a
+          ><a href="https://github.com/aniketgrimdall-cell/recrate">Source ↗</a>
+        </div>
+        <input id="file" type="file" accept=".json" hidden />
+      </section>
+      <footer>
+        Recrate &nbsp; / &nbsp; A local planning tool. No messages, bookings or
+        real deliveries. Refreshing clears the board.
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <span class="grow"></span
+        ><button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="content"></div>
+      <p id="error" role="alert"></p>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

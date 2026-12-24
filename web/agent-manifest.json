@@ -1,0 +1,71 @@
+{
+  "brand": "Recrate dispatch",
+  "networks": [
+    {
+      "name": "recrate",
+      "front_man": "coordinator",
+      "hocon": "./recrate.network.json",
+      "description": "Plan surplus pickups, compare volunteer cancellations and review a handoff sheet.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which supplies are going to each group and when?",
+        "What happens if Maya cancels? Explain how to recover the crates.",
+        "Mark Maya unavailable on the board.",
+        "Can you text the drivers?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No outbound peer calls. The public bridge exposes read-only sample data."
+  },
+  "theme": {
+    "primary": "#144536"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "recrate",
+        "front_man": "coordinator",
+        "aliases": [
+          "recrate",
+          "coordinator"
+        ],
+        "url": "recrate"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_board",
+      "compare_absence",
+      "inspect_options",
+      "set_availability"
+    ]
+  }
+}
